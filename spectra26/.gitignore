@@ -1,0 +1,44 @@
+# API keys (NEVER commit)
+config/api_keys.conf
+
+# Compiled binaries
+server/spectra_server
+client/spectra_client
+test/test_client
+
+# Object files
+*.o
+*.obj
+
+# Server data (runtime generated)
+server/data/versions/
+server/data/media/
+server/data/*.doc
+
+# Client offline logs
+~/.spectra26/
+
+# Valgrind and debug files
+*.log
+core
+core.*
+vgcore.*
+
+# Editor backups
+*~
+*.swp
+*.swo
+.*.swp
+
+# IDE files
+.vscode/
+.idea/
+*.code-workspace
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+/tmp/spectra_*
+*.tmp

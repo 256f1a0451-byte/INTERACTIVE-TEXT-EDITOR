@@ -1,0 +1,8 @@
+# SPECTRA'26 User Database
+# Format: username:sha256_password_hash:role
+# Role: EDITOR (read/write) or READER (read-only)
+#
+# Default test users (all password = "password"):
+alice:5e884898da28047d9171684925cbd0e4e4d2d9fe7bab0b4816d62e8eecf99e96:EDITOR
+bob:5e884898da28047d9171684925cbd0e4e4d2d9fe7bab0b4816d62e8eecf99e96:EDITOR
+carol:5e884898da28047d9171684925cbd0e4e4d2d9fe7bab0b4816d62e8eecf99e96:READER

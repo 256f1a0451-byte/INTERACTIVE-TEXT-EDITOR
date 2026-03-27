@@ -1,0 +1,31 @@
+I need you to build a professional, high-end React.js frontend for my collaborative editor 'SPECTRA'26'.
+
+CRITICAL ARCHITECTURE RULES:
+
+Ignore Terminal Files: Do not use or reference any .c files that handle terminal UI (like ncurses or spectra_client.c).
+
+The Backend Bridge: You must strictly follow the protocol defined in common/protocol.h. The frontend communicates via WebSocket to ws://localhost:8081 (The Python Proxy).
+
+Protocol Constants: Use these exact Message IDs for the WebSocket JSON: AUTH_REQ=1, AUTH_ACK=2, EDIT=16, SYNC=32, PRESENCE=48, CURSOR=49, CHAT=80, CHAT_BCAST=81.
+
+No Terminal Login: The user must ONLY be able to join via this Web GUI.
+
+FRONTEND DESIGN & STACK:
+
+Framework: React.js (Vite) + Tailwind CSS + Lucide React (for icons) + Framer Motion (for animations).
+
+Theme: ABSOLUTELY NOT DARK MODE. Use a 'Vivid & Aesthetic' bright theme. Think 'Apple-style' clean white glassmorphism, soft pastel gradients (Blue/Pink/Violet), and high-contrast vivid accents.
+
+Lively Presence: The 'Active Collaborators' sidebar must be extremely dynamic. Listen for MSG 48. Every mouse click or keyup in the editor must trigger MSG 49 (Cursor) so users appear 'live' instantly.
+
+Direct Access: Send AUTH_REQ with just the username. No password needed.
+
+FEATURES TO BUILD:
+
+A gorgeous sidebar for 'Active Team' with pulse indicators.
+
+A 'System Chat' that uses MSG 81 for real-time messages.
+
+A high-performance text editor component that syncs using MSG 16.
+
+Read all .c files in server/ and common/ to understand how the JSON structures for Edits and Presence are built, then implement the React state logic to match.

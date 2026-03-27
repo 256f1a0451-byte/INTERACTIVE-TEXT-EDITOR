@@ -1,0 +1,47 @@
+# In PowerShell, install WSL if not already:
+wsl --install
+
+# Then in WSL terminal:
+cd /mnt/c/Users/Manjunath/Dropbox/PC/Desktop/promptathon/spectra26
+sudo apt-get update && sudo apt-get install -y gcc make libncurses5-dev libssl-dev libcurl4-openssl-dev
+make
+./server/spectra_server --port 8080 --doc demo
+
+Install Dependencies:-
+sudo apt-get update
+sudo apt-get install -y gcc make libncurses5-dev libssl-dev \
+    libcurl4-openssl-dev libsixel-dev valgrind mpv
+
+Step 1: Build the Project
+cd /path/to/spectra26
+make clean && make
+
+This creates:
+server/spectra_server — the backend
+client/spectra_client — the frontend (terminal UI)
+
+Step 2: Start the Server (Backend)
+./server/spectra_server --port 8080 --doc demo
+You should see:
+  SPECTRA'26 Collaborative Editor Server
+  Listening on port 8080 | Document: demo | Max clients: 32
+Note:- Keep this terminal running
+
+Step 3: Connect Clients (Frontend):-
+Open new terminal windows for each user:
+./client/spectra_client --host 127.0.0.1 --port 8080 --user alice
+Password will be shown as-
+Password: password
+
+Terminal 3 — Bob (Editor):-
+./client/spectra_client --host 127.0.0.1 --port 8080 --user bob
+password-password
+
+Terminal 4 — Carol (Reader):-
+./client/spectra_client --host 127.0.0.1 --port 8080 --user carol
+password-password
+
+
+
+
+
